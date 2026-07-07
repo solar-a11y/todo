@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.app {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 24px;
+  background: #f2ead9;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.sync-status {
+  margin: -8px 0 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #8e8e93;
+}
+
+.sync-status.error {
+  color: #ff3b30;
+}
+
+.todo-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.todo-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.todo-input-row button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0071e3;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.todo-input-row button:hover {
+  background: #0077ed;
+}
+
+.deadline-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6e6e73;
+}
+
+.deadline-field input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1d1d1f;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e5e5ea;
+  border-radius: 8px;
+}
+
+.todo-item.completed,
+.todo-item.cancelled {
+  background: #f9f9fb;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #8e8e93;
+}
+
+.todo-item.cancelled .todo-text {
+  text-decoration: line-through;
+  color: #b0b0b5;
+}
+
+.todo-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.todo-text {
+  cursor: text;
+  word-break: break-word;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.status-badge.completed {
+  background: #e3f6e8;
+  color: #1f8a3b;
+}
+
+.status-badge.cancelled {
+  background: #f2f2f5;
+  color: #8e8e93;
+}
+
+.status-time {
+  font-size: 12px;
+  color: #a1a1a6;
+}
+
+.deadline-badge {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.deadline-badge.overdue {
+  color: #ff3b30;
+}
+
+.deadline-badge.urgent {
+  color: #ff9500;
+}
+
+.deadline-badge.soon {
+  color: #0071e3;
+}
+
+.deadline-badge.normal {
+  color: #8e8e93;
+  font-weight: 400;
+}
+
+.complete-btn,
+.cancel-btn,
+.edit-btn,
+.delete-btn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: #6e6e73;
+  padding: 4px 2px;
+}
+
+.complete-btn:hover {
+  color: #1f8a3b;
+}
+
+.cancel-btn:hover {
+  color: #ff9500;
+}
+
+.edit-btn:hover {
+  color: #0071e3;
+}
+
+.delete-btn:hover {
+  color: #ff3b30;
+}
+
+.todo-edit-form {
+  flex: 1;
+}
+
+.todo-edit-form input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #0071e3;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.empty {
+  text-align: center;
+  color: #8e8e93;
+}
+
+.summary {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #8e8e93;
+}
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.popup {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: min(400px, 90vw);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.popup h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.popup-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popup-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #fff6f0;
+  border: 1px solid #ffd9b3;
+  border-radius: 8px;
+}
+
+.popup-deadline {
+  font-size: 12px;
+  color: #c25100;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.popup-actions button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+}
+
+.mail-btn {
+  background: #0071e3;
+  color: #fff;
+}
+
+.mail-btn:hover {
+  background: #0077ed;
+}
+
+.close-btn {
+  background: #f2f2f5;
+  color: #1d1d1f;
+}
+
+.close-btn:hover {
+  background: #e5e5ea;
+}
